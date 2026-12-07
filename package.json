@@ -4,10 +4,18 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "dev:snowsky": "vite --config sites/snowsky/vite.config.mjs",
+    "build:snowsky": "vite build --config sites/snowsky/vite.config.mjs",
+    "preview:snowsky": "vite preview --config sites/snowsky/vite.config.mjs",
+    "dev:upstream": "vite --config sites/upstream/vite.config.mjs",
+    "build:upstream": "vite build --config sites/upstream/vite.config.mjs",
+    "preview:upstream": "vite preview --config sites/upstream/vite.config.mjs"
   },
   "dependencies": {
+    "@vitejs/plugin-vue": "^6.1.1",
     "sass": "^1.101.0",
-    "vite": "^8.1.4"
+    "vite": "^8.1.4",
+    "vue": "^3.5.47"
   }
 }

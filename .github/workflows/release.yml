@@ -39,17 +39,23 @@ jobs:
           node-version: 22
           cache: npm
 
-      - name: Build site and archive
+      - name: Build and archive sites
         if: steps.version.outputs.supported == 'true'
         run: |
           npm ci
           npm run build
+          npm run build:snowsky
+          npm run build:upstream
           tar -czf placeholder.tar.gz -C dist .
+          tar -czf snowsky.store.tar.gz -C dist-snowsky .
+          tar -czf upstreamsrv.online.tar.gz -C dist-upstream .
           tar -tzf placeholder.tar.gz
+          tar -tzf snowsky.store.tar.gz
+          tar -tzf upstreamsrv.online.tar.gz
 
-      - name: Upload archive to release
+      - name: Upload archives to release
         if: steps.version.outputs.supported == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ github.event.release.tag_name }}
-        run: gh release upload "$RELEASE_TAG" placeholder.tar.gz --clobber
+        run: gh release upload "$RELEASE_TAG" placeholder.tar.gz snowsky.store.tar.gz upstreamsrv.online.tar.gz --clobber

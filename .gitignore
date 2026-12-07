@@ -1,5 +1,9 @@
 node_modules/
 dist/
+dist-snowsky/
+dist-upstream/
 placeholder.tar.gz
+snowsky.store.tar.gz
+upstreamsrv.online.tar.gz
 .DS_Store
 .env*
